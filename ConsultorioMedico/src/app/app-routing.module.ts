@@ -16,7 +16,11 @@ const routes: Routes = [
   {
     path: 'login',
     loadChildren: () => import('./pages/login/login.module').then(m => m.LoginModule)
-  }
+  },
+  { path: 'consulta', loadChildren: () => import('./pages/consulta/consulta.module').then(m => m.ConsultaModule) },
+  { path: 'medicamentos', loadChildren: () => import('./pages/medicamentos/medicamentos.module').then(m => m.MedicamentosModule) },
+  { path: 'consultas', loadChildren: () => import('./pages/consultas/consultas.module').then(m => m.ConsultasModule) },
+  { path: 'total', loadChildren: () => import('./pages/total/total.module').then(m => m.TotalModule) }
 ];
 
 @NgModule({

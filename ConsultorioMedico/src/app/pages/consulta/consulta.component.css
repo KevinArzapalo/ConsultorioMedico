@@ -1,0 +1,158 @@
+/* === CONTENEDOR PRINCIPAL === */
+.ficha-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f5f5f5;
+  text-align: center;
+  width: 100%;
+}
+
+/* === TÍTULOS === */
+.titulo-sistema {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.doctor {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.doctor span {
+  font-size: 16px;
+  font-weight: normal;
+}
+
+/* === BLOQUE QUE UNE SELECT SUPERIOR + FORMULARIO === */
+.bloque-ficha {
+  width: 90%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* === SELECT SUPERIOR === */
+.select-superior {
+  width: 100%;
+  margin-left: 5%;
+}
+
+/* === FICHA === */
+.ficha {
+  width: 100%;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  border: 2px solid #000;
+  text-align: left;
+  display: block;
+}
+
+.titulo-ficha {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+  text-decoration: underline;
+}
+
+/* === FILAS === */
+.fila {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.fila label {
+  font-weight: bold;
+  width: 40%;
+}
+
+/* === ANCHOS DE CAMPOS === */
+.fila mat-form-field {
+  width: 60%;
+}
+
+.fila input {
+  width: 100%;
+}
+
+/* === ESTILO ROJO (SEGURO) === */
+.campo-material .mat-form-field-flex {
+  background: #ffe5e5 !important;
+  border-radius: 5px;
+}
+
+.campo-material .mat-form-field-outline,
+.campo-material .mat-form-field-outline-thick {
+  border-color: #d9534f !important;
+}
+
+/* === TEXTO === */
+.campo-material .mat-select-value,
+.campo-material input.mat-input-element {
+  color: #000 !important;
+  font-weight: bold;
+}
+
+/* === LABEL === */
+.campo-material .mat-form-field-label {
+  color: #000 !important;
+  opacity: 1 !important;
+  font-weight: bold;
+}
+
+/* === PANEL DEL SELECT === */
+.mat-select-panel,
+.paciente-panel {
+  z-index: 9999 !important;
+}
+
+/* === BUSCADOR INTERNO === */
+.search-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  color: #000;
+  box-sizing: border-box;
+}
+
+.search-option {
+  height: auto !important;
+  background: transparent !important;
+  cursor: default !important;
+  padding: 0 !important;
+}
+
+.search-option:hover {
+  background: transparent !important;
+}
+
+/* === BOTONES === */
+.botones {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.botones button {
+  padding: 10px 20px;
+  border: none;
+  background: #0078d7;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}

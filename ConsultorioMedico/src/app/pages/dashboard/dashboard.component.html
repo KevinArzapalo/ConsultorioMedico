@@ -1,6 +1,6 @@
 <div class="col-12">
-    <main role="main" style="display: flex; flex-wrap: wrap;">
-        <section id="banner" class="col-12 seccion">
+    <main role="main" style="display: flex; flex-wrap: wrap; border: 1px solid red">
+       <!--> <section id="banner" class="col-12 seccion" style="border: 1px black solid;">
                 <div class="col-12" style="text-align: center;">
                     <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
                         <div class="carousel-indicators">
@@ -46,30 +46,34 @@
                     </button>
                 </div>
             </div>
-        </section>
+        </section> -->
 
-        <section id="trayectoria" class="col-12 seccionCentral">
-            <article class="col-6">
-                <div id="contenedorImagenPerfil" style="width: 40%; margin: 10px;">
-                    <img src="assets/logo_HiNi.webp" style="width: 100%"/>
+        <section id="trayectoria" class="col-12 seccionCentral" style="border: 1px solid black;">
+            <article id="articuloTrayectoria" class="col-12" style="border: 1px solid blue;">
+                <div class="col-6">
+                    <h2 class="Apartado">Sistema de Consultas Médicas</h2>
+                </div>               
+                <div class="menu-grid">
+                    <button [routerLink]="['/consulta']" class="menu-btn">Consulta<br>(Ficha Identidad)</button>
+                    <button class="menu-btn">Pacientes<br>(Lista)</button>
+
+                    <button class="menu-btn">Medicamentos<br>(Lista)</button>
+                    <button class="menu-btn">Consultas<br>(Realizadas)</button>
+
+                    <button class="menu-btn">Total<br>(Consultas)</button>
+                    <button class="menu-btn">Archivar<br>(Respaldo/Restaurar)</button>
                 </div>
-                <h3 style="margin: 20px; text-align: center;"> Lic. Carolina Pino | Asesora Patrimonial </h3>
-            </article>
-
-            <article id="articuloTrayectoria" class="col-6">
-                <h2 class="Apartado">Conoce mi trayectoria</h2>
-                <p style="margin-top: 40px; text-align: justify; line-height: 2;">Soy psicóloga de profesión, pero mi inquietud por cuidar de los míos me llevo al ramo asegurador. Soy experta en el tema de asesoria patrimonial y en conjunto encontraremos las mejores herramientas que te permitan estar protegido y preparado para el futuro. </p>
             </article>
         </section>
 
-        <section id="tipoServicios" class="imagenFondo">
+        <section id="tipoServicios" class="imagenFondo" style="border: 1px solid black;">
             <div class="apartadoServicios">
                 <h1 class="Apartado">Servicios</h1>
                 <p>Tenemos un plan pensado y diseñado para protegerte a ti y tus intereses.</p>
             </div> 
         </section>
 
-        <section id="servicios" class="col-12 seccionCentral">
+        <section id="servicios" class="col-12 seccionCentral" style="border: 1px solid black;">
             <div class="col-12">
                 <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
                     <div uib-carousel interval="5000" class="carousel-inner" style="display: flex; justify-content: flex-start;">

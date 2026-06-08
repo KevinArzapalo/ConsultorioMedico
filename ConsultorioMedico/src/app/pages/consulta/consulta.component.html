@@ -1,0 +1,188 @@
+<div class="ficha-container">
+
+  <!-- Títulos -->
+  <h1 class="titulo-sistema">SISTEMA DE CONSULTA MÉDICA</h1>
+  <h2 class="doctor">
+    Dr. Carlos Enrique<br>
+    <span>Médico Cirujano</span>
+  </h2>
+
+  <!-- Renderizar solo cuando ready = true -->
+  <div *ngIf="ready" class="contenido">
+
+    <!-- CONTENEDOR QUE UNE SELECT SUPERIOR + FORMULARIO -->
+    <div class="bloque-ficha">
+
+      <!-- SELECT SUPERIOR -->
+      <mat-form-field appearance="outline" class="select-superior campo-material">
+        <mat-label>Paciente</mat-label>
+
+        <mat-select
+          [(value)]="selectedPaciente"
+          (openedChange)="onOpen($event)"
+          panelClass="paciente-panel"
+        >
+
+          <!-- BUSCADOR INTERNO -->
+          <mat-option class="search-option" (click)="$event.stopPropagation()">
+            <input
+              matInput
+              placeholder="Buscar..."
+              [(ngModel)]="searchText"
+              (input)="filterPacientes()"
+              (click)="$event.stopPropagation()"
+              class="search-input"
+            />
+          </mat-option>
+
+          <!-- LISTA FILTRADA -->
+          <mat-option *ngFor="let p of filteredPacientes" [value]="p">
+            {{ p }}
+          </mat-option>
+
+        </mat-select>
+      </mat-form-field>
+
+      <!-- FORMULARIO -->
+      <form class="ficha">
+
+        <h3 class="titulo-ficha">FICHA DE IDENTIDAD</h3>
+
+        <!-- PACIENTE -->
+        <div class="fila">
+          <label>Paciente:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <input matInput [(ngModel)]="paciente" name="paciente">
+          </mat-form-field>
+        </div>
+
+        <!-- DOMICILIO -->
+        <div class="fila">
+          <label>Domicilio:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <input matInput [(ngModel)]="domicilio" name="domicilio">
+          </mat-form-field>
+        </div>
+
+        <!-- TELEFONO -->
+        <div class="fila">
+          <label>Teléfono:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <input matInput [(ngModel)]="telefono" name="telefono">
+          </mat-form-field>
+        </div>
+
+        <!-- FECHA NACIMIENTO -->
+        <div class="fila">
+          <label>Fecha Nacimiento:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <input matInput [matDatepicker]="picker" [(ngModel)]="fechaNacimiento" name="fechaNacimiento">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <!-- EDAD -->
+        <div class="fila">
+          <label>Edad:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <input matInput [(ngModel)]="edad" name="edad">
+          </mat-form-field>
+        </div>
+
+        <!-- ESTADO CIVIL -->
+        <div class="fila">
+          <label>Estado Civil:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <mat-select [(value)]="estadoCivil">
+              <mat-option *ngFor="let e of estadosCiviles" [value]="e">
+                {{ e }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <!-- TIPO SANGRE -->
+        <div class="fila">
+          <label>Tipo de sangre:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <input matInput [(ngModel)]="tipoSangre" name="tipoSangre">
+          </mat-form-field>
+        </div>
+
+        <!-- LUGAR ORIGEN -->
+        <div class="fila">
+          <label>Lugar de origen:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <input matInput [(ngModel)]="lugarOrigen" name="lugarOrigen">
+          </mat-form-field>
+        </div>
+
+        <!-- RESIDENCIA -->
+        <div class="fila">
+          <label>Residencia:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <mat-select [(value)]="residencia">
+              <mat-option *ngFor="let r of residencias" [value]="r">
+                {{ r }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <!-- ALERGIAS -->
+        <div class="fila">
+          <label>Alergias:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <input matInput [(ngModel)]="alergias" name="alergias">
+          </mat-form-field>
+        </div>
+
+        <!-- OCUPACION -->
+        <div class="fila">
+          <label>Ocupación:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <input matInput [(ngModel)]="ocupacion" name="ocupacion">
+          </mat-form-field>
+        </div>
+
+        <!-- STATUS -->
+        <div class="fila">
+          <label>Status:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <mat-select [(value)]="status">
+              <mat-option *ngFor="let s of statuses" [value]="s">
+                {{ s }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <!-- TIPO -->
+        <div class="fila">
+          <label>Tipo:</label>
+          <mat-form-field appearance="outline" class="campo-material">
+            <mat-select [(value)]="tipo">
+              <mat-option *ngFor="let t of tipos" [value]="t">
+                {{ t }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+      </form>
+
+    </div> <!-- cierre bloque-ficha -->
+
+    <!-- BOTONES -->
+    <div class="botones">
+      <button type="button">Alta</button>
+      <button type="button">Baja</button>
+      <button type="button">Elaborar Receta Médica</button>
+      <button type="button">Lista de Pacientes</button>
+      <button type="button">Agregar Residencias</button>
+    </div>
+
+  </div> <!-- cierre *ngIf -->
+
+</div> <!-- cierre ficha-container -->
