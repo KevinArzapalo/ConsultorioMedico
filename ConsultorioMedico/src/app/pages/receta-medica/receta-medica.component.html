@@ -1,0 +1,135 @@
+<div class="receta-container" fxLayout="column" fxLayoutGap="20px">
+
+  <!-- TÍTULO -->
+  <mat-card class="titulo-card">
+    <h1 class="titulo-sistema">SISTEMA DE CONSULTA MÉDICA</h1>
+    <h2 class="doctor">
+      Dr. Carlos Enrique<br>
+      <span>Médico Cirujano</span>
+    </h2>
+  </mat-card>
+
+  <!-- ENCABEZADO DEL PACIENTE -->
+  <mat-card class="encabezado-card">
+    <div class="encabezado-grid">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Paciente</mat-label>
+        <input matInput [(ngModel)]="paciente">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha</mat-label>
+        <input matInput type="date" [(ngModel)]="fecha">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Edad</mat-label>
+        <input matInput [(ngModel)]="edad">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Peso</mat-label>
+        <input matInput [(ngModel)]="peso">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Presión</mat-label>
+        <input matInput [(ngModel)]="presion">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Alergias</mat-label>
+        <input matInput [(ngModel)]="alergias">
+      </mat-form-field>
+
+    </div>
+  </mat-card>
+
+  <!-- TÍTULO RECETA -->
+  <mat-card class="titulo-receta-card">
+    <h2 class="titulo-receta">RECETA MÉDICA</h2>
+  </mat-card>
+
+  <!-- TABLA DE MEDICAMENTOS -->
+  <mat-card>
+    <table mat-table [dataSource]="medicinas" class="mat-elevation-z2 tabla-medicinas">
+
+      <!-- Medicina -->
+      <ng-container matColumnDef="medicina">
+        <th mat-header-cell *matHeaderCellDef> MEDICINA </th>
+        <td mat-cell *matCellDef="let row">
+          <input matInput [(ngModel)]="row.medicina">
+        </td>
+      </ng-container>
+
+      <!-- Dosis -->
+      <ng-container matColumnDef="dosis">
+        <th mat-header-cell *matHeaderCellDef> DOSIS </th>
+        <td mat-cell *matCellDef="let row">
+          <input matInput [(ngModel)]="row.dosis">
+        </td>
+      </ng-container>
+
+      <!-- Indicaciones -->
+      <ng-container matColumnDef="indicaciones">
+        <th mat-header-cell *matHeaderCellDef> INDICACIONES </th>
+        <td mat-cell *matCellDef="let row">
+          <input matInput [(ngModel)]="row.indicaciones">
+        </td>
+      </ng-container>
+
+      <!-- Precio -->
+      <ng-container matColumnDef="precio">
+        <th mat-header-cell *matHeaderCellDef> PRECIO </th>
+        <td mat-cell *matCellDef="let row">
+          <input matInput type="number" [(ngModel)]="row.precio">
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+
+    </table>
+  </mat-card>
+
+  <!-- DIAGNÓSTICO -->
+  <mat-card>
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Diagnóstico</mat-label>
+      <textarea matInput rows="2" [(ngModel)]="diagnostico"></textarea>
+    </mat-form-field>
+  </mat-card>
+
+  <!-- PRÓXIMA CITA -->
+  <mat-card>
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Próxima cita</mat-label>
+      <input matInput [(ngModel)]="proximaCita">
+    </mat-form-field>
+  </mat-card>
+
+  <!-- NOTA -->
+  <mat-card>
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Nota médica</mat-label>
+      <textarea matInput rows="2" [(ngModel)]="nota"></textarea>
+    </mat-form-field>
+  </mat-card>
+
+  <!-- BOTONES -->
+  <mat-card class="botones-card">
+    <div class="botones">
+      <button mat-raised-button color="primary">Alta</button>
+      <button mat-raised-button color="warn">Baja</button>
+      <button mat-raised-button>Medicamento</button>
+      <button mat-raised-button>Recetario</button>
+      <button mat-raised-button>Lista</button>
+      <button mat-raised-button>Citas</button>
+      <button mat-raised-button>Lab</button>
+      <button mat-raised-button>RX</button>
+      <button mat-raised-button>Notas</button>
+    </div>
+  </mat-card>
+
+</div>

@@ -20,7 +20,8 @@ const routes: Routes = [
   { path: 'consulta', loadChildren: () => import('./pages/consulta/consulta.module').then(m => m.ConsultaModule) },
   { path: 'medicamentos', loadChildren: () => import('./pages/medicamentos/medicamentos.module').then(m => m.MedicamentosModule) },
   { path: 'consultas', loadChildren: () => import('./pages/consultas/consultas.module').then(m => m.ConsultasModule) },
-  { path: 'total', loadChildren: () => import('./pages/total/total.module').then(m => m.TotalModule) }
+  { path: 'total', loadChildren: () => import('./pages/total/total.module').then(m => m.TotalModule) },
+  { path: 'recetaMedica', loadChildren: () => import('./pages/receta-medica/receta-medica.module').then(m => m.RecetaMedicaModule) }
 ];
 
 @NgModule({

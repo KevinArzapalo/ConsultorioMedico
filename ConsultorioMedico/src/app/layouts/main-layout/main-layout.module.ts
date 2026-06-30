@@ -10,7 +10,6 @@ import { MainLayoutComponent } from './main-layout.component';
 @NgModule({
   declarations: [
     MainLayoutComponent,
-    MainLayoutComponent,
     HeaderComponent,
     FooterComponent,
     NavMenuComponent

@@ -1,0 +1,47 @@
+.receta-container {
+  width: 900px;
+  margin: 0 auto;
+}
+
+.titulo-card {
+  text-align: center;
+}
+
+.titulo-sistema {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.doctor span {
+  font-size: 14px;
+}
+
+.encabezado-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.titulo-receta-card {
+  text-align: center;
+}
+
+.titulo-receta {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.tabla-medicinas input {
+  width: 100%;
+}
+
+.full {
+  width: 100%;
+}
+
+.botones {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
